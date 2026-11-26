@@ -71,7 +71,7 @@ Because Vetro permits loopback requests without pairing, every route enforces:
 3. Switch **Clean Home Channel Bridge** on.
 4. Fill the channel list once: from a web app with the `tv.channel` privilege,
    read `tizen.tvchannel.getChannelList` and `POST` it to `channels` (see
-   `docs/native-app.md`, "Channel path"). No exporter is included in this repo.
+   [Channel path](../../docs/native-app.md#channel-path-and-boot-preload)). No exporter is included in this repo.
 
 ## Remove
 

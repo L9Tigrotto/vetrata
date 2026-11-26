@@ -9,12 +9,12 @@ Native Tizen .NET NUI launcher, built and used daily on a Samsung Q60A (Tizen 6.
 - `apps/CleanHomeNative/src/CleanHome.Tizen/`: NUI app (`tvunlock02.CleanHomeNui`).
 - `apps/CleanHomeNative/tests/CleanHome.Core.Tests/`: `net10.0` xUnit tests.
 - `apps/CleanHomeNative/tuner/`: hidden web tuner (`chtuner001.Tuner`).
-- Secrets and optional assets: create the git-ignored Unsplash key file from `src/CleanHome.Tizen/res/config.example.json` (see `apps/CleanHomeNative/ASSETS.md`); optional 1920x1080 family photos go in git-ignored `res/family/`. Pre-rasterised icons, fonts and 9-patch borders are listed in `apps/CleanHomeNative/ASSETS.md`.
+- Secrets and optional assets: create the git-ignored Unsplash key file from `src/CleanHome.Tizen/res/config.example.json` (see [ASSETS.md](../apps/CleanHomeNative/ASSETS.md)); optional 1920x1080 family photos go in git-ignored `res/family/`. Pre-rasterised icons, fonts and 9-patch borders are listed in [ASSETS.md](../apps/CleanHomeNative/ASSETS.md).
 
 ### API 8 quirks discovered on the TV
 
-- No ThorVG SVG support: all icons are pre-rasterised PNGs (`ASSETS.md`).
-- `BorderVisual` ignores `View.CornerRadius`: rounded borders use white `.9.png` overlays (`tools/make-border-9patch.py`).
+- No ThorVG SVG support: all icons are pre-rasterised PNGs ([ASSETS.md](../apps/CleanHomeNative/ASSETS.md)).
+- `BorderVisual` ignores `View.CornerRadius`: rounded borders use white `.9.png` overlays ([`tools/make-border-9patch.py`](../tools/make-border-9patch.py)).
 - Setting `ImageView.DesiredWidth/Height` triggers a `DivideByZeroException` on icons in API 8 `UpdateImage`: icons load at native size, and full-size picker thumbnails use `UiKit.SetScaledImageUrl`.
 - Tizen calls `OnResume` once at launch after the first frame: `Program` ignores `OnResume` unless `OnPause` ran first.
 - `dlog` is off on retail TVs: `Program` writes the last unhandled exception to `data/crash.log` (read with `sdb pull`).
