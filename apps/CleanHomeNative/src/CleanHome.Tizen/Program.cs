@@ -40,6 +40,9 @@ namespace CleanHome.Tizen
 #if PERF_BENCH
         private PerfBenchRunner _bench;
 #endif
+#if SCREENSHOT
+        private ScreenshotRunner _shots;
+#endif
 
         protected override void OnCreate()
         {
@@ -109,6 +112,9 @@ namespace CleanHome.Tizen
 
 #if PERF_BENCH
             _bench = new PerfBenchRunner(_controller, _perf);
+#endif
+#if SCREENSHOT
+            _shots = new ScreenshotRunner(_storage.DataDirectory);
 #endif
 
             LowMemory += OnLowMemoryEvent;

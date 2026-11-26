@@ -25,7 +25,7 @@ Connect `sdb` to the TV first, either through Vetro's tunnel (`<TV-IP>:26201`) o
 
 ### Native app (`.tpk`)
 
-Normal Release builds omit all `PERF_BENCH` code and HTTP POSTs.
+Normal Release builds omit all `PERF_BENCH` code and HTTP POSTs. A screenshot build (`-p:Screenshot=true`) saves the window to `data/shot-NN.png` every 6 s (100 at most); pull them with `sdb pull`, then reinstall the normal build.
 
 ```powershell
 $TV = "<TV-IP>:26201"

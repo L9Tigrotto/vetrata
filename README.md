@@ -7,6 +7,16 @@ switching, built and used daily on a Samsung Q60A (2021, Tizen 6.0).
 It is built on [Vetro](https://github.com/andrearicci93/vetro) ("glass"), whose plugins are
 called Shards.
 
+![Home with the saved channels strip](docs/images/channels.jpg)
+
+| | |
+| --- | --- |
+| ![Home](docs/images/home.jpg) | ![All Apps](docs/images/all-apps.jpg) |
+| ![Controls](docs/images/controls.jpg) | ![Wallpaper picker](docs/images/wallpapers.jpg) |
+
+Screenshots taken on the TV with the app's own capture build; wallpaper from
+[Unsplash](https://unsplash.com/license).
+
 ## What is here
 
 | Part | What it does |

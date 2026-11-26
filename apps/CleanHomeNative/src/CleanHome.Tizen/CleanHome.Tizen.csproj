@@ -9,6 +9,7 @@
     <!-- VERIFY: If Tizen.NET.Sdk/1.2.1 ignores TizenNetPackageVersion, set DisableImplicitFrameworkReferences=true and reference Tizen.NET 8.0.0.15631 directly. -->
     <TizenNetPackageVersion>8.0.0.15631</TizenNetPackageVersion>
     <DefineConstants Condition="'$(PerfBench)' == 'true'">$(DefineConstants);PERF_BENCH</DefineConstants>
+    <DefineConstants Condition="'$(Screenshot)' == 'true'">$(DefineConstants);SCREENSHOT</DefineConstants>
     <DefineConstants Condition="'$(PerfBench)' == 'true' And '$(PerfBenchMode)' == 'paint'">$(DefineConstants);PERF_MODE_PAINT</DefineConstants>
     <DefineConstants Condition="'$(PerfBench)' == 'true' And '$(PerfBenchMode)' == 'grid'">$(DefineConstants);PERF_MODE_GRID</DefineConstants>
     <DefineConstants Condition="'$(PerfBench)' == 'true' And '$(PerfBenchMode)' == 'ctrl'">$(DefineConstants);PERF_MODE_CTRL</DefineConstants>
