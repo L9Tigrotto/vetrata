@@ -1,0 +1,35 @@
+<Project Sdk="Tizen.NET.Sdk/1.2.1">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>tizen80</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Deterministic>true</Deterministic>
+    <AssemblyName>CleanHome.Tizen</AssemblyName>
+    <RootNamespace>CleanHome.Tizen</RootNamespace>
+    <!-- VERIFY: If Tizen.NET.Sdk/1.2.1 ignores TizenNetPackageVersion, set DisableImplicitFrameworkReferences=true and reference Tizen.NET 8.0.0.15631 directly. -->
+    <TizenNetPackageVersion>8.0.0.15631</TizenNetPackageVersion>
+    <DefineConstants Condition="'$(PerfBench)' == 'true'">$(DefineConstants);PERF_BENCH</DefineConstants>
+    <DefineConstants Condition="'$(PerfBench)' == 'true' And '$(PerfBenchMode)' == 'paint'">$(DefineConstants);PERF_MODE_PAINT</DefineConstants>
+    <DefineConstants Condition="'$(PerfBench)' == 'true' And '$(PerfBenchMode)' == 'grid'">$(DefineConstants);PERF_MODE_GRID</DefineConstants>
+    <DefineConstants Condition="'$(PerfBench)' == 'true' And '$(PerfBenchMode)' == 'ctrl'">$(DefineConstants);PERF_MODE_CTRL</DefineConstants>
+    <DefineConstants Condition="'$(PerfBench)' == 'true' And '$(PerfBenchMode)' == 'controls'">$(DefineConstants);PERF_MODE_CONTROLS</DefineConstants>
+    <DefineConstants Condition="'$(PerfBench)' == 'true' And '$(PerfBenchMode)' == 'resume'">$(DefineConstants);PERF_MODE_RESUME</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Compile against 4.7.0 but ship no copy: the TV's .NET Core 3.1 framework provides System.Text.Json.
+         VERIFY on the first build that tizen80 accepts this and the tpk holds no System.Text.Json.dll. -->
+    <PackageReference Include="System.Text.Json" Version="4.7.0" ExcludeAssets="runtime" />
+    <ProjectReference Include="..\CleanHome.Core\CleanHome.Core.csproj" />
+  </ItemGroup>
+
+  <!-- System.Text.Json's netstandard2.0 dependencies (System.Memory, System.Buffers, ...) would ship as copies
+       that can clash with the TV's .NET Core 3.1 framework. Ship only our own assemblies.
+       VERIFY on the first build: the tpk holds CleanHome.Tizen.dll and CleanHome.Core.dll and no System.*.dll. -->
+  <Target Name="StripFrameworkCopies" AfterTargets="ResolveAssemblyReferences">
+    <ItemGroup>
+      <ReferenceCopyLocalPaths Remove="@(ReferenceCopyLocalPaths)"
+        Condition="$([System.String]::Copy('%(Filename)').StartsWith('System.')) Or '%(Filename)' == 'Microsoft.Bcl.AsyncInterfaces'" />
+    </ItemGroup>
+  </Target>
+</Project>

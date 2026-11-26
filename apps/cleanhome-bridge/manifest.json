@@ -1,0 +1,11 @@
+{
+  "id": "cleanhome-bridge",
+  "apiVersion": 1,
+  "name": "Clean Home Channel Bridge",
+  "version": "1.3.0",
+  "description": "Stores the exported TV channel list and tunes antenna channels for Clean Home.",
+  "author": "Clean Home",
+  "permissions": [
+    "exec"
+  ]
+}

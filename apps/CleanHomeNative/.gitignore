@@ -1,0 +1,9 @@
+bin/
+obj/
+out/
+.vs/
+*.user
+*.tpk
+res/config.json
+src/CleanHome.Tizen/res/config.json
+src/CleanHome.Tizen/res/family/

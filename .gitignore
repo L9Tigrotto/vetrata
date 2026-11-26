@@ -1,0 +1,9 @@
+bin/
+obj/
+out/
+build/
+*.user
+.vs/
+# secrets and personal photos
+apps/CleanHomeNative/src/CleanHome.Tizen/res/config.json
+apps/CleanHomeNative/src/CleanHome.Tizen/res/family/
