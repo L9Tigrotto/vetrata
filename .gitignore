@@ -7,3 +7,12 @@ build/
 # secrets and personal photos
 apps/CleanHomeNative/src/CleanHome.Tizen/res/config.json
 apps/CleanHomeNative/src/CleanHome.Tizen/res/family/
+
+# local only (not published): built packages, private docs and tools, licensed/brand assets
+dist/
+private/
+apps/CleanHomeNative/src/CleanHome.Tizen/res/fonts/
+apps/CleanHomeNative/src/CleanHome.Tizen/res/icons/
+apps/CleanHomeNative/src/CleanHome.Tizen/res/fallback/
+apps/CleanHomeNative/src/CleanHome.Tizen/shared/res/icon.png
+apps/CleanHomeNative/tuner/icon.png
