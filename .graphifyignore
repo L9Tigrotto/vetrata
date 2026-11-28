@@ -1,0 +1,7 @@
+# Index local-only notes and tools that .gitignore hides from git (graph stays local).
+!docs/notes/
+!apps/Launcher/
+!tools/
+!tools/*
+apps/Launcher/config.js
+apps/Launcher/wallpapers/
