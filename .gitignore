@@ -8,9 +8,20 @@ build/
 apps/CleanHomeNative/src/CleanHome.Tizen/res/config.json
 apps/CleanHomeNative/src/CleanHome.Tizen/res/family/
 
-# local only (not published): built packages, private docs and tools, licensed/brand assets
+# local only (not published): built packages, private notes, web launcher, personal tools, licensed/brand assets
 dist/
-private/
+docs/notes/
+apps/Launcher/
+tools/backup-tv.sh
+tools/bench-focus.sh
+tools/bench-native.sh
+tools/deploy-launcher.sh
+tools/dump-server.py
+tools/prepare-family-wallpapers.py
+tools/preview.sh
+tools/preview_server.py
+tools/test-launcher.js
+graphify-out/
 apps/CleanHomeNative/src/CleanHome.Tizen/res/fonts/
 apps/CleanHomeNative/src/CleanHome.Tizen/res/icons/
 apps/CleanHomeNative/src/CleanHome.Tizen/res/fallback/
